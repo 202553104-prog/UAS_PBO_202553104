@@ -34,7 +34,7 @@ public final class Koneksi {
             config.load(in);
             return config;
         } catch (IOException e) {
-            throw new SQLException("File db.properties tidak ditemukan atau tidak bisa dibaca", e);
+            throw new SQLException("File tidak bisa dibaca: " + file.toAbsolutePath(), e);
         }
     }
 }
