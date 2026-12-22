@@ -16,6 +16,11 @@ public class AnggotaKoperasi extends Pelanggan {
     }
 
     @Override
+    public String getJenis() {
+        return "ANGGOTA";
+    }
+
+    @Override
     public double getPersenDiskon() {
         return 5;
     }
@@ -25,6 +30,7 @@ public class AnggotaKoperasi extends Pelanggan {
         return 20;
     }
 
+    @Override
     public String getNomorAnggota() {
         return nomorAnggota;
     }
@@ -36,6 +42,7 @@ public class AnggotaKoperasi extends Pelanggan {
         this.nomorAnggota = nomorAnggota.trim();
     }
 
+    @Override
     public String getProdi() {
         return prodi;
     }

@@ -14,6 +14,11 @@ public class Umum extends Pelanggan {
     }
 
     @Override
+    public String getJenis() {
+        return "UMUM";
+    }
+
+    @Override
     public double getPersenDiskon() {
         return 0;
     }
@@ -23,6 +28,7 @@ public class Umum extends Pelanggan {
         return 10;
     }
 
+    @Override
     public String getAlamat() {
         return alamat;
     }

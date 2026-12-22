@@ -21,13 +21,29 @@ public abstract class Pelanggan {
     /** Jumlah baris produk maksimal dalam satu transaksi. Diisi oleh subclass. */
     public abstract int getBatasItem();
 
+    /** Jenis yang disimpan di database. */
+    public abstract String getJenis();
+
+    /** Data khusus subclass. Bawaannya kosong, ditimpa oleh subclass yang punya. */
+    public String getAlamat() {
+        return null;
+    }
+
+    public String getNomorAnggota() {
+        return null;
+    }
+
+    public String getProdi() {
+        return null;
+    }
+
     public int getId() {
         return id;
     }
 
     public void setId(int id) {
-        if (id <= 0) {
-            throw new IllegalArgumentException("ID pelanggan harus lebih dari 0");
+        if (id < 0) { // 0 = data baru, belum punya ID
+            throw new IllegalArgumentException("ID pelanggan tidak boleh negatif");
         }
         this.id = id;
     }
