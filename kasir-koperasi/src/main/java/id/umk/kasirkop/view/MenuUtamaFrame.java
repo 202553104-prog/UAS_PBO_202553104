@@ -14,12 +14,11 @@ public class MenuUtamaFrame extends JFrame {
     public MenuUtamaFrame(Petugas petugas) {
         super("Menu Utama - SIKopma");
         JButton btnPelanggan = new JButton("Data Pelanggan");
-        JButton btnProduk = new JButton("Data Produk (Hari 3)");
+        JButton btnProduk = new JButton("Data Produk");
         JButton btnTransaksi = new JButton("Transaksi (Hari 4)");
         JButton btnLaporan = new JButton("Laporan (Hari 5)");
         JButton btnLogout = new JButton("Logout");
 
-        btnProduk.setEnabled(false);
         btnTransaksi.setEnabled(false);
         btnLaporan.setEnabled(false);
 
@@ -34,6 +33,7 @@ public class MenuUtamaFrame extends JFrame {
         add(panel);
 
         btnPelanggan.addActionListener(e -> new PelangganFrame().setVisible(true));
+        btnProduk.addActionListener(e -> new ProdukFrame().setVisible(true));
         btnLogout.addActionListener(e -> {
             new LoginFrame().setVisible(true);
             dispose();
