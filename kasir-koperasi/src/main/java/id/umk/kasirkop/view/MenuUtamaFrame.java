@@ -15,11 +15,10 @@ public class MenuUtamaFrame extends JFrame {
         super("Menu Utama - SIKopma");
         JButton btnPelanggan = new JButton("Data Pelanggan");
         JButton btnProduk = new JButton("Data Produk");
-        JButton btnTransaksi = new JButton("Transaksi (Hari 4)");
+        JButton btnTransaksi = new JButton("Transaksi");
         JButton btnLaporan = new JButton("Laporan (Hari 5)");
         JButton btnLogout = new JButton("Logout");
 
-        btnTransaksi.setEnabled(false);
         btnLaporan.setEnabled(false);
 
         JPanel panel = new JPanel(new GridLayout(0, 1, 8, 8));
@@ -34,6 +33,7 @@ public class MenuUtamaFrame extends JFrame {
 
         btnPelanggan.addActionListener(e -> new PelangganFrame().setVisible(true));
         btnProduk.addActionListener(e -> new ProdukFrame().setVisible(true));
+        btnTransaksi.addActionListener(e -> new TransaksiFrame(petugas).setVisible(true));
         btnLogout.addActionListener(e -> {
             new LoginFrame().setVisible(true);
             dispose();
