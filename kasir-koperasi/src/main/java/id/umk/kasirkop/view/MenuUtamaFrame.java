@@ -16,10 +16,8 @@ public class MenuUtamaFrame extends JFrame {
         JButton btnPelanggan = new JButton("Data Pelanggan");
         JButton btnProduk = new JButton("Data Produk");
         JButton btnTransaksi = new JButton("Transaksi");
-        JButton btnLaporan = new JButton("Laporan (Hari 5)");
+        JButton btnLaporan = new JButton("Laporan");
         JButton btnLogout = new JButton("Logout");
-
-        btnLaporan.setEnabled(false);
 
         JPanel panel = new JPanel(new GridLayout(0, 1, 8, 8));
         panel.setBorder(BorderFactory.createEmptyBorder(20, 60, 20, 60));
@@ -34,6 +32,7 @@ public class MenuUtamaFrame extends JFrame {
         btnPelanggan.addActionListener(e -> new PelangganFrame().setVisible(true));
         btnProduk.addActionListener(e -> new ProdukFrame().setVisible(true));
         btnTransaksi.addActionListener(e -> new TransaksiFrame(petugas).setVisible(true));
+        btnLaporan.addActionListener(e -> new LaporanFrame().setVisible(true));
         btnLogout.addActionListener(e -> {
             new LoginFrame().setVisible(true);
             dispose();

@@ -129,30 +129,38 @@ public class ProdukFrame extends JFrame {
         return data.get(baris);
     }
 
-    private void simpan() {
+    /** Aksi ke database yang bisa gagal. */
+    private interface Aksi {
+        void jalankan() throws SQLException;
+    }
+
+    /** Penanganan error ditulis satu kali untuk simpan, ubah, dan hapus. */
+    private void coba(Aksi aksi) {
         try {
-            service.simpan(bacaForm(txtKode.getText()));
-            selesai("Data tersimpan");
+            aksi.jalankan();
         } catch (IllegalArgumentException e) {
             Pesan.peringatan(this, e.getMessage());
         } catch (SQLException e) {
             Pesan.gagalDatabase(this, e);
         }
+    }
+
+    private void simpan() {
+        coba(() -> {
+            service.simpan(bacaForm(txtKode.getText()));
+            selesai("Data tersimpan");
+        });
     }
 
     private void ubah() {
-        try {
+        coba(() -> {
             service.ubah(bacaForm(terpilih().getKode()));
             selesai("Data diubah");
-        } catch (IllegalArgumentException e) {
-            Pesan.peringatan(this, e.getMessage());
-        } catch (SQLException e) {
-            Pesan.gagalDatabase(this, e);
-        }
+        });
     }
 
     private void hapus() {
-        try {
+        coba(() -> {
             Produk p = terpilih();
             int jawab = JOptionPane.showConfirmDialog(this, "Hapus " + p.getNama() + "?",
                     "Konfirmasi", JOptionPane.YES_NO_OPTION);
@@ -160,11 +168,7 @@ public class ProdukFrame extends JFrame {
                 service.hapus(p);
                 selesai("Data dihapus");
             }
-        } catch (IllegalArgumentException e) {
-            Pesan.peringatan(this, e.getMessage());
-        } catch (SQLException e) {
-            Pesan.gagalDatabase(this, e);
-        }
+        });
     }
 
     private void selesai(String pesan) {
